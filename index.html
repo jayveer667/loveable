@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Form</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(138,43,226,0.6)),
+                url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* UPDATED CONTAINER */
+.container {
+    backdrop-filter: blur(25px); /* more blur */
+    background: rgba(255,255,255,0.15);
+    padding: 40px; /* increased padding */
+    border-radius: 20px;
+    width: 95%;
+    max-width: 400px;
+    min-height: 350px; /* increased height */
+    color: #fff;
+    box-shadow: 0 0 30px rgba(138,43,226,0.7);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #f3e6ff;
+    letter-spacing: 1px;
+}
+
+.input-box {
+    margin-bottom: 20px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    font-size: 14px;
+}
+
+.input-box input::placeholder {
+    color: #ccc;
+}
+
+/* UPDATED BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: linear-gradient(45deg, violet, #7a00ff);
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #a64dff, #5a00cc);
+    transform: scale(1.05);
+}
+
+/* SUCCESS MESSAGE */
+.alert {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+    color: #00ffcc;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+@media(max-width: 500px){
+    .container {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+
+    <div class="input-box">
+        <input type="email" id="email" placeholder="Enter Email">
+    </div>
+
+    <div class="input-box">
+        <input type="password" id="password" placeholder="Enter Password">
+    </div>
+
+    <button onclick="validateForm()">Sign In</button>
+
+    <div class="alert" id="successMsg">✅ Verified Successfully</div>
+</div>
+
+<script>
+function validateForm() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let alertBox = document.getElementById("successMsg");
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(email === "" || password === ""){
+        alert("Please fill all fields");
+        alertBox.style.display = "none";
+    }
+    else if(!email.match(emailPattern)){
+        alert("Enter valid email");
+        alertBox.style.display = "none";
+    }
+    else {
+        alertBox.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
